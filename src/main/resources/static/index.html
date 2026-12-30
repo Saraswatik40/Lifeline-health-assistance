@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Life Line – A Health Assistance Web App</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg landing-nav sticky-top">
+    <div class="container py-1">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="/index.html">
+        <span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span>
+        <span class="brand-text fs-4">Life<span>Line</span></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#features">Modules</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctors">Doctors</a></li>
+          <li class="nav-item"><a class="nav-link" href="#tips">Health Tips</a></li>
+          <li class="nav-item"><a class="nav-link text-danger fw-semibold" href="#emergency"><i class="bi bi-telephone-fill me-1"></i>Emergency</a></li>
+        </ul>
+        <div class="d-flex gap-2 align-items-center" id="navAuthButtons">
+          <a href="/login.html" class="btn btn-soft-blue px-3">Sign In</a>
+          <a href="/register.html" class="btn btn-primary px-3">Get Started</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="hero-badge mb-3">
+            <i class="bi bi-shield-check"></i> Trusted Digital Healthcare Assistance
+          </div>
+          <h1 class="hero-title mb-3">
+            Your Complete <span>Health Assistant</span> in One Place
+          </h1>
+          <p class="lead text-secondary mb-4">
+            Life Line connects you with instant educational AI health guidance, smart symptom checking,
+            specialist consultations, digital medical records, medicine reminders, and 24x7 emergency contacts.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="/register.html" class="btn btn-primary btn-lg px-4">
+              <i class="bi bi-person-plus-fill me-2"></i>Create Free Account
+            </a>
+            <a href="/login.html" class="btn btn-outline-primary btn-lg px-4">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Open Dashboard
+            </a>
+          </div>
+          <div class="d-flex flex-wrap gap-4 text-muted small fw-medium">
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>Spring Security Protected</span>
+            <span><i class="bi bi-check-circle-fill text-success me-1"></i>MySQL Cloud-Ready Storage</span>
+            <span><i class="bi bi-check-circle-fill text-danger me-1"></i>24x7 SOS Helplines</span>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="hero-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div>
+                <div class="small text-muted fw-semibold">HEALTH OVERVIEW</div>
+                <h5 class="fw-bold mb-0 text-primary-emphasis">Life Line Patient Portal</h5>
+              </div>
+              <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">
+                <i class="bi bi-circle-fill me-1" style="font-size: 0.5rem;"></i>System Online
+              </span>
+            </div>
+            <div class="row g-3 mb-4">
+              <div class="col-6">
+                <div class="p-3 rounded-4 bg-primary-subtle bg-opacity-50">
+                  <i class="bi bi-robot fs-3 text-primary"></i>
+                  <div class="fw-bold mt-2">AI Health Chat</div>
+                  <div class="small text-muted">Instant guidance</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-4" style="background:#e6f7f7;">
+                  <i class="bi bi-clipboard2-pulse fs-3" style="color:#0d9488;"></i>
+                  <div class="fw-bold mt-2">Symptom Check</div>
+                  <div class="small text-muted">Smart triage guide</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-4" style="background:#eef2ff;">
+                  <i class="bi bi-calendar2-check fs-3" style="color:#4f46e5;"></i>
+                  <div class="fw-bold mt-2">Appointments</div>
+                  <div class="small text-muted">Top specialists</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="p-3 rounded-4" style="background:#fdecec;">
+                  <i class="bi bi-telephone-plus fs-3 text-danger"></i>
+                  <div class="fw-bold mt-2">Emergency SOS</div>
+                  <div class="small text-muted">108 / 112 quick dial</div>
+                </div>
+              </div>
+            </div>
+            <div class="d-flex gap-3 flex-wrap">
+              <div class="hero-float-chip flex-fill">
+                <div class="icon-box icon-green"><i class="bi bi-file-medical"></i></div>
+                <div>
+                  <div class="fw-bold small">Digital Health Vault</div>
+                  <div class="text-muted" style="font-size:0.78rem;">Records always ready</div>
+                </div>
+              </div>
+              <div class="hero-float-chip flex-fill">
+                <div class="icon-box icon-blue"><i class="bi bi-capsule"></i></div>
+                <div>
+                  <div class="fw-bold small">Medicine Reminders</div>
+                  <div class="text-muted" style="font-size:0.78rem;">Stay on schedule</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="row g-3 mt-4 pt-2">
+        <div class="col-6 col-md-3">
+          <div class="stat-strip-card text-center">
+            <div class="fw-extrabold fs-2 text-primary fw-bold" id="statDoctors">6+</div>
+            <div class="small text-muted fw-medium">Verified Specialists</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-strip-card text-center">
+            <div class="fw-bold fs-2 text-primary">10</div>
+            <div class="small text-muted fw-medium">Integrated Modules</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-strip-card text-center">
+            <div class="fw-bold fs-2 text-primary" id="statTips">8+</div>
+            <div class="small text-muted fw-medium">Curated Health Tips</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-strip-card text-center">
+            <div class="fw-bold fs-2 text-danger">24×7</div>
+            <div class="small text-muted fw-medium">Emergency Helplines</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Modules -->
+  <section id="features" class="py-5">
+    <div class="container py-3">
+      <div class="text-center mb-5">
+        <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-2">ALL-IN-ONE PLATFORM</span>
+        <h2 class="fw-bold text-primary-emphasis">Complete Healthcare Assistance Modules</h2>
+        <p class="text-muted mx-auto" style="max-width:620px;">
+          Built on Java 21, Spring Boot, Spring Security, Bootstrap 5, and MySQL for fast, secure, and reliable care management.
+        </p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="ll-card ll-card-hover p-4 h-100">
+            <div class="icon-box icon-blue mb-3"><i class="bi bi-robot"></i></div>
+            <h5 class="fw-bold">AI Health Assistant</h5>
+            <p class="text-muted small mb-0">Ask everyday wellness questions with our clearly labelled educational rule-based assistant and persistent chat history.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ll-card ll-card-hover p-4 h-100">
+            <div class="icon-box icon-teal mb-3"><i class="bi bi-clipboard2-pulse"></i></div>
+            <h5 class="fw-bold">Symptom Checker</h5>
+            <p class="text-muted small mb-0">Select symptoms, duration, and severity to get urgency triage, red-flag alerts, and recommended specialists.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ll-card ll-card-hover p-4 h-100">
+            <div class="icon-box icon-indigo mb-3"><i class="bi bi-calendar2-check"></i></div>
+            <h5 class="fw-bold">Doctor Appointments</h5>
+            <p class="text-muted small mb-0">Browse doctors by specialization and book in-person or video consultations with real-time status tracking.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ll-card ll-card-hover p-4 h-100">
+            <div class="icon-box icon-green mb-3"><i class="bi bi-folder2-open"></i></div>
+            <h5 class="fw-bold">Health Records Vault</h5>
+            <p class="text-muted small mb-0">Store prescriptions, lab reports, diagnoses, and visit notes securely in your personal MySQL health archive.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ll-card ll-card-hover p-4 h-100">
+            <div class="icon-box icon-amber mb-3"><i class="bi bi-capsule"></i></div>
+            <h5 class="fw-bold">Medicine Reminders & Profile</h5>
+            <p class="text-muted small mb-0">Track dosages, frequencies, allergies, blood group, BMI, and emergency contacts from one clean profile.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="ll-card ll-card-hover p-4 h-100">
+            <div class="icon-box icon-red mb-3"><i class="bi bi-shield-lock"></i></div>
+            <h5 class="fw-bold">Emergency & Admin Controls</h5>
+            <p class="text-muted small mb-0">Instant Medical ID card, 24x7 SOS numbers, plus a role-protected Admin Dashboard for managing users and doctors.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Doctors -->
+  <section id="doctors" class="py-5 bg-white border-top border-bottom">
+    <div class="container py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+        <div>
+          <span class="badge bg-primary-subtle text-primary px-3 py-2 rounded-pill mb-2">OUR SPECIALISTS</span>
+          <h2 class="fw-bold text-primary-emphasis mb-0">Consult Experienced Doctors</h2>
+        </div>
+        <a href="/login.html" class="btn btn-soft-blue">Book Consultation <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4" id="landingDoctorsGrid">
+        <div class="col-12 text-center py-4 text-muted">Loading specialists...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Health Tips -->
+  <section id="tips" class="py-5">
+    <div class="container py-3">
+      <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-3">
+        <div>
+          <span class="badge bg-success-subtle text-success px-3 py-2 rounded-pill mb-2">DAILY WELLNESS</span>
+          <h2 class="fw-bold text-primary-emphasis mb-0">Evidence-Inspired Health Tips</h2>
+        </div>
+        <a href="/dashboard.html#tips" class="btn btn-soft-blue">View All Tips <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div class="row g-4" id="landingTipsGrid">
+        <div class="col-12 text-center py-4 text-muted">Loading health tips...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Emergency Banner -->
+  <section id="emergency" class="py-5">
+    <div class="container">
+      <div class="emergency-banner">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-5">
+            <span class="badge bg-danger rounded-pill px-3 py-2 mb-3"><i class="bi bi-exclamation-triangle-fill me-1"></i>24×7 EMERGENCY ASSISTANCE</span>
+            <h2 class="fw-bold mb-2">Need Urgent Medical Help?</h2>
+            <p class="text-white-50 mb-4">
+              For chest pain, breathing trouble, severe bleeding, or unconsciousness, call an emergency helpline immediately.
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="tel:108" class="btn btn-danger btn-lg px-4"><i class="bi bi-telephone-fill me-2"></i>Call 108 Ambulance</a>
+              <a href="tel:112" class="btn btn-light btn-lg px-4 fw-bold text-danger">Dial 112</a>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="row g-3" id="landingHelplinesGrid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer-dark py-5 mt-4">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span>
+            <span class="fs-4 fw-bold text-white">Life<span class="text-info">Line</span></span>
+          </div>
+          <p class="small text-white-50 mb-2">
+            Life Line – A Health Assistance Web App. Educational health assistance platform built with Java 21, Spring Boot, Spring Security, Bootstrap 5, and MySQL.
+          </p>
+          <p class="small text-white-50 mb-0">
+            <strong>Disclaimer:</strong> Chatbot and Symptom Checker provide educational guidance only and do not replace licensed medical advice.
+          </p>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h6 class="text-white fw-bold mb-3">Quick Links</h6>
+          <ul class="list-unstyled small d-grid gap-2">
+            <li><a href="#features">Modules</a></li>
+            <li><a href="#doctors">Doctors</a></li>
+            <li><a href="#tips">Health Tips</a></li>
+            <li><a href="/login.html">Sign In</a></li>
+            <li><a href="/register.html">Register</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-4">
+          <h6 class="text-white fw-bold mb-3">Demo Access</h6>
+          <div class="p-3 rounded-3 small" style="background:rgba(255,255,255,0.06);">
+            <div class="mb-1"><strong class="text-white">Patient:</strong> patient@lifeline.com / Patient@123</div>
+            <div><strong class="text-white">Admin:</strong> admin@lifeline.com / Admin@123</div>
+          </div>
+        </div>
+      </div>
+      <hr class="border-secondary opacity-25 my-4" />
+      <div class="text-center small text-white-50">© 2026 Life Line – Health Assistance Web App</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script>
+    (async function () {
+      // Update nav if already authenticated
+      try {
+        const me = await API.get('/api/auth/me');
+        if (me && me.id) {
+          document.getElementById('navAuthButtons').innerHTML = `
+            <a href="/dashboard.html" class="btn btn-primary px-3"><i class="bi bi-speedometer2 me-1"></i>Go to Dashboard</a>`;
+        }
+      } catch { /* guest */ }
+
+      // Load doctors
+      try {
+        const doctors = await API.get('/api/doctors');
+        document.getElementById('statDoctors').textContent = doctors.length + '+';
+        const grid = document.getElementById('landingDoctorsGrid');
+        grid.innerHTML = doctors.slice(0, 6).map(d => `
+          <div class="col-md-6 col-lg-4">
+            <div class="ll-card ll-card-hover p-4 h-100">
+              <div class="d-flex align-items-center gap-3 mb-3">
+                <div class="doctor-avatar"><i class="bi bi-person-badge"></i></div>
+                <div>
+                  <h6 class="fw-bold mb-0">${escapeHtml(d.fullName)}</h6>
+                  <span class="badge bg-primary-subtle text-primary">${escapeHtml(d.specialization)}</span>
+                </div>
+              </div>
+              <p class="small text-muted mb-2"><i class="bi bi-hospital me-1 text-primary"></i>${escapeHtml(d.hospital || 'Life Line Clinic')}</p>
+              <p class="small text-muted mb-3">${escapeHtml(d.bio || '')}</p>
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top small">
+                <span><i class="bi bi-star-fill text-warning me-1"></i>${escapeHtml(d.rating)} · ${escapeHtml(d.experienceYears || 5)} yrs</span>
+                <span class="fw-bold text-primary">₹${escapeHtml(d.consultationFee || 500)}</span>
+              </div>
+            </div>
+          </div>`).join('');
+      } catch {
+        document.getElementById('landingDoctorsGrid').innerHTML = '<div class="col-12 text-center text-muted">Start the backend server to load doctors.</div>';
+      }
+
+      // Load tips
+      try {
+        const tips = await API.get('/api/tips');
+        document.getElementById('statTips').textContent = tips.length + '+';
+        const grid = document.getElementById('landingTipsGrid');
+        grid.innerHTML = tips.slice(0, 4).map(t => `
+          <div class="col-md-6 col-lg-3">
+            <div class="ll-card ll-card-hover p-4 h-100">
+              <div class="icon-box icon-blue mb-3"><i class="bi ${escapeHtml(t.iconClass || 'bi-heart-pulse')}"></i></div>
+              <span class="badge bg-primary-subtle text-primary mb-2">${escapeHtml(t.category)}</span>
+              <h6 class="fw-bold">${escapeHtml(t.title)}</h6>
+              <p class="small text-muted mb-0">${escapeHtml(t.summary || '')}</p>
+            </div>
+          </div>`).join('');
+      } catch {
+        document.getElementById('landingTipsGrid').innerHTML = '<div class="col-12 text-center text-muted">Health tips available once connected.</div>';
+      }
+
+      // Load emergency helplines
+      try {
+        const lines = await API.get('/api/emergency/public');
+        const grid = document.getElementById('landingHelplinesGrid');
+        grid.innerHTML = lines.slice(0, 4).map(l => `
+          <div class="col-sm-6">
+            <a href="tel:${escapeHtml(l.phone)}" class="text-decoration-none">
+              <div class="p-3 rounded-4 h-100" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);">
+                <div class="d-flex justify-content-between align-items-center">
+                  <span class="text-white fw-bold fs-4">${escapeHtml(l.phone)}</span>
+                  <i class="bi bi-telephone-outbound text-info fs-5"></i>
+                </div>
+                <div class="text-white fw-semibold small mt-1">${escapeHtml(l.name)}</div>
+                <div class="text-white-50" style="font-size:0.78rem;">${escapeHtml(l.relationship || '')}</div>
+              </div>
+            </a>
+          </div>`).join('');
+      } catch { /* ignore */ }
+    })();
+  </script>
+</body>
+</html>

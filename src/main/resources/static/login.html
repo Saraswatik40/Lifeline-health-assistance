@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In – Life Line</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="auth-wrapper">
+    <div class="row g-0 flex-fill">
+      <!-- Left info panel -->
+      <div class="col-lg-5 d-none d-lg-flex auth-side flex-column justify-content-between">
+        <div>
+          <a href="/index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none text-white">
+            <span class="brand-mark" style="background:rgba(255,255,255,0.2);"><i class="bi bi-heart-pulse-fill"></i></span>
+            <span class="fs-4 fw-bold">LifeLine</span>
+          </a>
+        </div>
+        <div class="my-auto py-4 position-relative" style="z-index:1;">
+          <h2 class="fw-bold display-6 mb-3">Smart Health Care, Always Within Reach.</h2>
+          <p class="text-white-50 mb-4">
+            Access your personal health dashboard, consult verified doctors, check symptoms, track medicines, and manage records safely.
+          </p>
+          <div class="d-grid gap-3">
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-shield-lock-fill fs-4 text-info"></i>
+              <span>BCrypt encrypted passwords & Spring Security sessions</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-robot fs-4 text-info"></i>
+              <span>Educational AI Health Assistant & Symptom Triage</span>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <i class="bi bi-database-check fs-4 text-info"></i>
+              <span>All records safely persisted in MySQL</span>
+            </div>
+          </div>
+        </div>
+        <div class="small text-white-50">Emergency? Call <strong class="text-white">108</strong> or <strong class="text-white">112</strong></div>
+      </div>
+
+      <!-- Right form panel -->
+      <div class="col-lg-7 d-flex align-items-center justify-content-center p-4">
+        <div class="auth-card">
+          <div class="text-center mb-4">
+            <a href="/index.html" class="d-inline-flex align-items-center gap-2 text-decoration-none mb-2 d-lg-none">
+              <span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span>
+              <span class="brand-text fs-4">Life<span>Line</span></span>
+            </a>
+            <h3 class="fw-bold text-primary-emphasis mb-1">Welcome Back</h3>
+            <p class="text-muted small mb-0">Sign in to continue to your Life Line dashboard</p>
+          </div>
+
+          <div id="loginAlert" class="alert alert-danger d-none py-2 small"></div>
+
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small" for="email">Email Address</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-envelope text-primary"></i></span>
+                <input type="email" id="email" class="form-control" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-semibold small" for="password">Password</label>
+              <div class="input-group">
+                <span class="input-group-text bg-light"><i class="bi bi-lock text-primary"></i></span>
+                <input type="password" id="password" class="form-control" placeholder="Enter your password" required />
+                <button class="btn btn-outline-secondary" type="button" id="togglePwd"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <button type="submit" id="loginBtn" class="btn btn-primary w-100 py-2 mb-3">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Sign In
+            </button>
+          </form>
+
+          <!-- Demo quick-fill -->
+          <div class="p-3 rounded-3 bg-light border mb-3">
+            <div class="small fw-bold text-muted mb-2"><i class="bi bi-lightning-charge text-warning me-1"></i>Quick Demo Fill</div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-soft-blue btn-sm flex-fill" onclick="fillDemo('patient@lifeline.com','Patient@123')">
+                <i class="bi bi-person me-1"></i>Patient Demo
+              </button>
+              <button type="button" class="btn btn-outline-secondary btn-sm flex-fill" onclick="fillDemo('admin@lifeline.com','Admin@123')">
+                <i class="bi bi-shield-check me-1"></i>Admin Demo
+              </button>
+            </div>
+          </div>
+
+          <p class="text-center small text-muted mb-0">
+            New to Life Line? <a href="/register.html" class="fw-semibold text-decoration-none">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script>
+    function fillDemo(email, pwd) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = pwd;
+    }
+
+    document.getElementById('togglePwd').addEventListener('click', () => {
+      const input = document.getElementById('password');
+      const icon = document.querySelector('#togglePwd i');
+      input.type = input.type === 'password' ? 'text' : 'password';
+      icon.className = input.type === 'password' ? 'bi bi-eye' : 'bi bi-eye-slash';
+    });
+
+    // If already logged in, jump straight to dashboard
+    API.get('/api/auth/me').then(me => {
+      if (me && me.id) window.location.href = '/dashboard.html';
+    }).catch(() => {});
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const alertBox = document.getElementById('loginAlert');
+      alertBox.classList.add('d-none');
+
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      if (!email || !password) {
+        alertBox.textContent = 'Please enter both email and password.';
+        alertBox.classList.remove('d-none');
+        return;
+      }
+
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Signing in...';
+      try {
+        const res = await API.post('/api/auth/login', { email, password });
+        showToast(res.message || 'Welcome back!', 'success');
+        setTimeout(() => {
+          window.location.href = res.role === 'ROLE_ADMIN' ? '/dashboard.html#admin' : '/dashboard.html';
+        }, 350);
+      } catch (err) {
+        alertBox.textContent = err.message || 'Invalid email or password.';
+        alertBox.classList.remove('d-none');
+        btn.disabled = false;
+        btn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i>Sign In';
+      }
+    });
+  </script>
+</body>
+</html>
